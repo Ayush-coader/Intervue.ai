@@ -16,8 +16,10 @@ export const useAuth = () => {
                 setuser(data.user)
                 localStorage.setItem("isLoggedIn", "true")
             }
+            return data
         } catch (error) {
             console.error("Login failed:", error)
+            throw error
         } finally {
             setloading(false)
         }
@@ -31,8 +33,10 @@ export const useAuth = () => {
                 setuser(data.user)
                 localStorage.setItem("isLoggedIn", "true")
             }
+            return data
         } catch (error) {
             console.error("Registration failed:", error)
+            throw error
         } finally {
             setloading(false)
         }

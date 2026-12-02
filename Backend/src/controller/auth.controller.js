@@ -28,9 +28,10 @@ async function registerusercontroller(req, res) {
 
         const cleanEmail = email.trim().toLowerCase()
         const cleanUsername = username.trim()
+        const emailRegex = new RegExp(`^${cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i')
 
         const isUserAlreadyExist = await userModel.findOne({
-            $or: [{ email: cleanEmail }, { username: cleanUsername }]
+            $or: [{ email: emailRegex }, { username: cleanUsername }]
         })
 
         if (isUserAlreadyExist) {
@@ -79,8 +80,9 @@ async function loginusercontroller(req, res) {
             return res.status(400).json({ message: "Email and password are required" })
         }
 
-        const cleanEmail = email.trim().toLowerCase()
-        const user = await userModel.findOne({ email: cleanEmail })
+        const cleanEmail = email.trim()
+        const emailRegex = new RegExp(`^${cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i')
+        const user = await userModel.findOne({ email: emailRegex })
 
         if (!user) {
             return res.status(400).json({ message: "User not found" })

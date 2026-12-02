@@ -93,6 +93,17 @@
       flex-direction: column;
       gap: 1.25rem;
 
+      .auth-error-banner {
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
       .input-section {
         display: flex;
         flex-direction: column;

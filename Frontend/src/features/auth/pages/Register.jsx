@@ -13,16 +13,18 @@ function Register() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   const handlesubmit = async (e) => {
     e.preventDefault()
     if (!username || !email || !password) return
+    setError('')
     setIsSubmitting(true)
     try {
       await handleregister({ username, email, password })
       navigate('/')
     } catch (err) {
-      console.error(err)
+      setError(err?.response?.data?.message || 'Registration failed. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -44,6 +46,12 @@ function Register() {
         </div>
 
         <form onSubmit={handlesubmit}>
+          {error && (
+            <div className="auth-error-banner" role="alert">
+              {error}
+            </div>
+          )}
+
           <div className="input-section">
             <label htmlFor="username">Full Name / Username</label>
             <div className="input-field-wrapper">

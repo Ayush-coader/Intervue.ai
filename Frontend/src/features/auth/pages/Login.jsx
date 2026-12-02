@@ -12,16 +12,26 @@ function Login() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   const handlesubmit = async (e) => {
     e.preventDefault()
-    if (!email || !password) return
+    const formData = new FormData(e.currentTarget)
+    const submittedEmail = (email || String(formData.get('email') || '')).trim()
+    const submittedPassword = password || String(formData.get('password') || '')
+
+    if (!submittedEmail || !submittedPassword) {
+      setError('Email and password are required')
+      return
+    }
+
+    setError('')
     setIsSubmitting(true)
     try {
-      await handlelogin({ email, password })
+      await handlelogin({ email: submittedEmail, password: submittedPassword })
       navigate('/')
     } catch (err) {
-      console.error(err)
+      setError(err?.response?.data?.message || 'Invalid email or password. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -43,6 +53,12 @@ function Login() {
         </div>
 
         <form onSubmit={handlesubmit}>
+          {error && (
+            <div className="auth-error-banner" role="alert">
+              {error}
+            </div>
+          )}
+
           <div className="input-section">
             <label htmlFor="email">Email Address</label>
             <div className="input-field-wrapper">
@@ -114,7 +130,7 @@ function Login() {
             <div className="demo-credentials">
               <div className="demo-item">
                 <span className="demo-label">Email:</span>
-                <code className="demo-value">tester2@gmail.com</code>
+                <code className="demo-value">tester2@test.com</code>
               </div>
               <div className="demo-item">
                 <span className="demo-label">Password:</span>
