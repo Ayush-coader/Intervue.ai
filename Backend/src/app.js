@@ -10,7 +10,8 @@ app.set('trust proxy', 1)
 
 const allowedOrigins = [
     "https://intervue-ai-theta.vercel.app",
-    "https://intervue-ai-0uk6.onrender.com"
+    "https://intervue-ai-0uk6.onrender.com",
+    "http://localhost:5173/"
 ]
 
 app.use(cors({

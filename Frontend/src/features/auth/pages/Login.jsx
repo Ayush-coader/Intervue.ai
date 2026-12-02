@@ -100,12 +100,28 @@ function Login() {
               </>
             )}
           </button>
+
+
+
         </form>
 
         <div className="auth-footer">
           <p>
             Don't have an account? <Link to="/register">Create Account</Link>
           </p>
+          <div id="demologindetails">
+            <span className="demo-title">Demo Logins</span>
+            <div className="demo-credentials">
+              <div className="demo-item">
+                <span className="demo-label">Email:</span>
+                <code className="demo-value">tester2@gmail.com</code>
+              </div>
+              <div className="demo-item">
+                <span className="demo-label">Password:</span>
+                <code className="demo-value">Test123</code>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </main>
